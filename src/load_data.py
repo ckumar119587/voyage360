@@ -10,6 +10,7 @@ from src.check_connections import (
     postgres_connection,
 )
 from src.generate_data import generate_records
+from src.verify_data import baseline_index, verify_baselines
 
 
 def load_mongodb(records):
@@ -96,11 +97,7 @@ def main():
 
     counts = Counter(r["domain"] for r in records)
 
-    if len(records) != 20000:
-        raise ValueError("Unexpected baseline record count")
-
-    if len({r["record_id"] for r in records}) != len(records):
-        raise ValueError("Duplicate record identifiers")
+    expected = baseline_index(records)
 
     print("Generated dataset:")
 
@@ -111,6 +108,7 @@ def main():
 
     load_mongodb(records)
     load_postgresql(records)
+    verify_baselines(expected)
 
     print("Baseline loading completed.")
 

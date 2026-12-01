@@ -7,6 +7,32 @@ from src.check_connections import (
     postgres_connection,
 )
 from src.generate_data import generate_records
+from src.contracts import validate_record
+
+
+BASELINE_COUNTS = {"voyage": 1, "guest": 6666, "financial": 6667, "kyc": 6666}
+
+
+def baseline_index(records):
+    counts = Counter(record["domain"] for record in records)
+    if counts != BASELINE_COUNTS:
+        raise ValueError(f"Unexpected baseline domain counts: {counts}")
+    indexed = {record["record_id"]: record for record in records}
+    if len(indexed) != sum(counts.values()):
+        raise ValueError("Duplicate baseline record identifier")
+    return indexed
+
+
+def index_documents(documents):
+    records = {}
+    for document in documents:
+        record_id = document.get("record_id")
+        if not isinstance(record_id, str) or document.pop("_id") != record_id:
+            raise ValueError("MongoDB document and business identifiers differ")
+        if record_id in records:
+            raise ValueError("Duplicate MongoDB business identifier")
+        records[record_id] = document
+    return records
 
 
 def read_mongodb():
@@ -15,10 +41,7 @@ def read_mongodb():
             os.environ["MONGO_DB"]
         ]["business_records"]
 
-        return {
-            record["record_id"]: record
-            for record in collection.find({}, {"_id": 0})
-        }
+        return index_documents(collection.find({}))
 
 
 def read_postgresql():
@@ -40,7 +63,7 @@ def read_postgresql():
                     "updated_at": row[3],
                     "payload": row[4],
                 }
-                for row in cursor.fetchall()
+                for row in cursor
             }
     finally:
         connection.close()
@@ -49,9 +72,13 @@ def read_postgresql():
 def verify_store(name, actual, expected):
     print(f"\n{name}: {len(actual):,} records")
 
-    counts = Counter(
-        r["domain"] for r in actual.values()
-    )
+    counts = Counter()
+    for record_id, record in actual.items():
+        try:
+            validate_record(record)
+        except ValueError as error:
+            raise ValueError(f"{name}: {record_id}: {error}") from error
+        counts[record["domain"]] += 1
 
     for domain, count in sorted(counts.items()):
         print(f"  {domain}: {count:,}")
@@ -79,23 +106,16 @@ def verify_store(name, actual, expected):
     print(f"[PASS] {name} matches expected baseline")
 
 
-def main():
-    expected = {
-        r["record_id"]: r
-        for r in generate_records()
-    }
-
-    shore = read_mongodb()
-    ship = read_postgresql()
-
-    verify_store("MongoDB", shore, expected)
-    verify_store("PostgreSQL", ship, expected)
-
-    if shore != ship:
-        raise ValueError("Cross-system mismatch")
+def verify_baselines(expected):
+    verify_store("MongoDB", read_mongodb(), expected)
+    verify_store("PostgreSQL", read_postgresql(), expected)
 
     print("\n[PASS] Cross-system baseline equality")
-    print("[PASS] All 20,000 records validated")
+    print(f"[PASS] All {len(expected):,} records validated")
+
+
+def main():
+    verify_baselines(baseline_index(generate_records()))
 
 
 if __name__ == "__main__":

@@ -1,11 +1,9 @@
 
 import os
 
-import psycopg2
-from pymongo import MongoClient
-
-
 def mongo_connection():
+    from pymongo import MongoClient
+
     return MongoClient(
         host=os.environ["MONGO_HOST"],
         port=int(os.environ["MONGO_PORT"]),
@@ -17,6 +15,8 @@ def mongo_connection():
 
 
 def postgres_connection():
+    import psycopg2
+
     return psycopg2.connect(
         host=os.environ["POSTGRES_HOST"],
         port=int(os.environ["POSTGRES_PORT"]),

@@ -23,6 +23,9 @@ def make_record(domain, record_id, payload):
 
 
 def generate_records(guest_count=6666):
+    if type(guest_count) is not int or guest_count < 1:
+        raise ValueError("guest_count must be a positive integer")
+
     rng = random.Random(42)
 
     records = []
