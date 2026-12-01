@@ -1,0 +1,10 @@
+if (-not (Select-String -Path .env -Pattern '^RECONCILIATION_HMAC_KEY=' -Quiet)) {
+    $bytes = New-Object byte[] 32
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    $rng.GetBytes($bytes)
+    $rng.Dispose()
+
+    $key = [System.BitConverter]::ToString($bytes).Replace("-", "").ToLower()
+
+    Add-Content -Path .env -Value "`nRECONCILIATION_HMAC_KEY=$key" -Encoding ascii
+}
