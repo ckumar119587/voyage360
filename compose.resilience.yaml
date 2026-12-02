@@ -1,0 +1,59 @@
+services:
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8474:8474"
+
+    networks:
+      - voyage_network
+
+  shore:
+    image: voyage360-worker:local
+    restart: unless-stopped
+
+    command: ["python", "-m", "src.shore_service"]
+
+    environment:
+      MONGO_HOST: mongo
+      MONGO_PORT: "27017"
+      MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_DB: voyage_shore
+      RECONCILIATION_HMAC_KEY: ${RECONCILIATION_HMAC_KEY}
+
+    volumes:
+      - ./src:/app/src:ro
+
+    networks:
+      - voyage_network
+
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  ship:
+    image: voyage360-worker:local
+
+    command: ["python", "-m", "src.ship_service"]
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+      RECONCILIATION_HMAC_KEY: ${RECONCILIATION_HMAC_KEY}
+      SHORE_URL: http://shore:8080
+
+    volumes:
+      - ./src:/app/src:ro
+
+    networks:
+      - voyage_network
+
+    depends_on:
+      postgres:
+        condition: service_healthy

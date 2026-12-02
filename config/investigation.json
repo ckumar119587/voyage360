@@ -1,0 +1,30 @@
+{
+  "services": {
+    "embarkation": "Passenger embarkation",
+    "guest": "Guest manifest",
+    "kyc": "KYC verification",
+    "financial": "Financial settlement",
+    "voyage": "Voyage status",
+    "sync": "Shore-to-ship data synchronization",
+    "network": "Network services",
+    "database": "Database services"
+  },
+  "dependencies": {
+    "embarkation": ["guest", "kyc", "financial", "voyage"],
+    "guest": ["sync"], "kyc": ["sync"], "financial": ["sync"], "voyage": ["sync"],
+    "sync": ["network", "database"]
+  },
+  "runbooks": {
+    "network": ["NET-01", "Network operations", "Review the dedicated route state and dispatcher retry evidence."],
+    "financial": ["FIN-01", "Settlement operations", "Compare the settlement observation with the authorized ledger."],
+    "kyc": ["KYC-01", "Identity compliance", "Ask the authorized compliance team to verify document integrity."],
+    "guest": ["GST-01", "Embarkation operations", "Review the passenger manifest and boarding workflow."],
+    "voyage": ["VYG-01", "Ship operations", "Verify the voyage status against the authoritative operations record."],
+    "review": ["TRI-01", "Duty operator", "Collect corroborating source evidence and confirm ownership before escalation."]
+  },
+  "fixtures": [
+    {"source":"Grafana","raw":{"fingerprint":"gf-01","startsAt":"2026-01-15T09:00:00Z","labels":{"alertname":"LinkLatencyHigh","correlation_id":"example-boarding-01","voyage_id":"VYG-0001"}}},
+    {"source":"Splunk","raw":{"time":"2026-01-15T09:00:12Z","event":{"event_id":"sp-01","code":"COMPARE_TIMEOUT","correlation_id":"example-boarding-01","voyage_id":"VYG-0001","record_id":"GST-000004"}}},
+    {"source":"Couchbase","raw":{"op":"mutation","mutation_id":"cb-01","timestamp":"2026-01-15T09:00:16Z","context":{"correlation_id":"example-boarding-01","voyage_id":"VYG-0001","record_id":"GST-000004"}}}
+  ]
+}

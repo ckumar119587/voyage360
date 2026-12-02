@@ -1,0 +1,77 @@
+﻿name: voyage360-phase4
+
+services:
+  phase4-runner:
+    image: voyage360-worker:local
+    pull_policy: never
+    command: ["python", "-m", "src.network_runner"]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:?required}
+      POSTGRES_USER: ${POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      PGOPTIONS: "-c default_transaction_read_only=on -c statement_timeout=30000"
+      RECONCILIATION_HMAC_KEY: ${RECONCILIATION_HMAC_KEY:?required}
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./src:/app/src:ro
+      - ./config:/app/config:ro
+      - network_runs:/app/network-runs
+      - runner_auth:/run/network-auth
+    networks:
+      existing: {}
+      control:
+        aliases: [phase4-control-runner]
+
+  phase4-toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    pull_policy: never
+    network_mode: service:phase4-runner
+    command: ["-host=127.0.0.1", "-port=8474"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  phase4-dashboard:
+    image: voyage360-worker:local
+    pull_policy: never
+    command: ["python", "-m", "src.dashboard"]
+    ports: ["127.0.0.1:${PHASE4_PORT:-8092}:8090"]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment:
+      DASHBOARD_CONTAINER_MODE: "1"
+      DASHBOARD_BIND_ADDRESS: "0.0.0.0"
+      DASHBOARD_ALLOWED_ORIGIN: "http://127.0.0.1:${PHASE4_PORT:-8092}"
+      DEMO_MODE_ENABLED: "true"
+      NETWORK_LAB_ENABLED: "1"
+      BENCHMARK_REPORT_PATH: /app/data/generated/benchmark_report.json
+      PYTHONDONTWRITEBYTECODE: "1"
+      ALERT_DB_PATH: /app/data/generated/alert-test-f81194c753af4528a7b92c74cd12dd68/reconciliation_alerts.db
+    volumes:
+      - ./src:/app/src:ro
+      - ./web:/app/web:ro
+      - ./config:/app/config:ro
+      - ./data/generated:/app/data/generated:ro
+      - network_runs:/app/network-evidence:ro
+      - sandbox_runs:/app/data/simulation
+      - runner_auth:/run/network-auth:ro
+    networks: [frontend, control]
+
+networks:
+  existing:
+    external: true
+    name: ${VOYAGE_EXISTING_NETWORK:-voyage360-dev_voyage_network}
+  control:
+    internal: true
+  frontend: {}
+volumes:
+  sandbox_runs: {}
+  network_runs: {}
+  runner_auth: {}
+

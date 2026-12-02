@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Executive Solution Demonstrator · VOYAGE 360</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<body><header>
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="m12 28 5-13 12-6-6 14z M17 15l6 8"/></svg> VOYAGE <b>360</b></div><span class="product">Executive solution demonstrator</span><a href="#freshness">Data freshness</a></header>
+<nav class="appnav" aria-label="Application sections"><a href="#challenge" data-route="challenge">Business Challenge</a><a href="#value-growth" data-route="value-growth">Business Value &amp; Growth Strategy</a><a href="#architecture" data-route="architecture">Architecture Transformation</a><a href="#kpis" data-route="kpis">Executive KPIs &amp; SLA</a><a href="#laboratory" data-route="laboratory">Live Simulation Laboratory</a><a href="#operations" data-route="operations">Operations Command Center</a><a href="#proposal" data-route="proposal">MVP &amp; Commercial Proposal</a></nav><main>
+<article id="challenge" class="view">
+<div class="challenge-hero"><div><p class="kicker">Business Challenge</p>
+<h1>Reconciliation before embarkation</h1><p>Overnight synchronization failures can surface at the gangway, when the boarding team has the least time to investigate.</p></div>
+<svg viewBox="0 0 300 145" role="img" aria-label="Shore MongoDB connects to shipboard Oracle over satellite"><g class="map-grid"><path d="M0 30H300"/><path d="M0 60H300"/><path d="M0 90H300"/><path d="M0 120H300"/><path d="M30 0V145"/><path d="M60 0V145"/><path d="M90 0V145"/><path d="M120 0V145"/><path d="M150 0V145"/><path d="M180 0V145"/><path d="M210 0V145"/><path d="M240 0V145"/><path d="M270 0V145"/></g><path class="route-line" d="M40 98Q130 -35 248 75"/><circle cx="40" cy="98" r="5"/><circle cx="248" cy="75" r="5"/><text x="16" y="128">SHORE</text><text x="220" y="105">SHIP</text></svg></div>
+<div class="strategic-pillars"><a href="#passenger-journey" class="pillar"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 18q4-7 9-3t11-4 M18 10h6v6"/></svg><h2>Customer Experience</h2><p>Catch guest discrepancies before they reach the boarding desk.</p></a><a href="#account-model" class="pillar"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 22h21 M6 18l6-7 5 3 8-10 M19 4h6v6"/></svg><h2>Revenue Growth</h2><p>Qualify fleet expansion and recurring engineering against MVP results.</p></a><a href="#drio" class="pillar"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 9l11-6 11 6-11 6z M3 14l11 6 11-6 M3 19l11 6 11-6"/></svg><h2>Reusable IP &amp; Additional Business</h2><p>Package proven components for adaptation on the next engagement.</p></a></div>
+<div class="brief-grid">
+<div class="brief-card">
+<h3>Manual reconciliation</h3><strong>Up to 4 hours</strong><p>Per voyage, before teams can close the reconciliation.</p></div>
+<div class="brief-card">
+<h3>Financial settlement</h3><strong>2 failures</strong><p>Settlement synchronization failed twice in the past year.</p></div>
+<div class="brief-card">
+<h3>Monitoring footprint</h3><strong>3–4 tools</strong><p>Operators piece together evidence from fragmented monitoring tools.</p></div></div>
+<div class="brief-pair">
+<div class="panel">
+<h2>Embarkation workload</h2><dl><dt>Source → target</dt><dd>Shore MongoDB → shipboard Oracle</dd><dt>Database size</dt><dd>Approximately 5 GB</dd><dt>Five-minute activity</dt><dd>Approximately 20,000 records / 20 MB</dd><dt>Embarkation window</dt><dd>6,000–10,000 records</dd></dl></div>
+<div class="panel">
+<h2>Operational consequence</h2><p>Guest document mismatches require manual resolution. Reactive detection shifts the investigation to the boarding team.</p><p class="callout"><b>3–5 minutes</b>Required window for reconciliation and alert generation.</p><a class="textlink" href="#architecture">Explore the architecture</a></div></div>
+<aside class="takeaway"><b>Executive takeaway</b> Measure the boarding disruption avoided alongside the time saved on each voyage.</aside>
+</article>
+<article id="value-growth" class="view" hidden>
+<div class="view-heading"><h1>Business Value &amp; Growth Strategy</h1><p>Use the first vessel to validate passenger outcomes, qualify account expansion and identify components worth reusing.</p></div>
+<nav aria-label="Business value topics"><a href="#passenger-journey">Passenger journey</a><a href="#customer-model">Customer economics</a><a href="#account-model">Account growth</a><a href="#drio">Reusable IP</a><a href="#reuse-model">Accelerator economics</a></nav>
+<section id="passenger-journey" class="panel"><h2>Passenger journey</h2><h3 class="journey-label">Previous state</h3><ol class="journey"><li>Passenger arrival</li><li>Settlement or KYC discrepancy</li><li>Boarding disruption</li><li>Manual service desk resolution</li></ol><h3 class="journey-label">Target state</h3><ol class="journey"><li>Early discrepancy detection</li><li>Operational alert</li><li>Authorized resolution</li><li>Reduced boarding disruption</li></ol>
+<h3 class="subheading">Proposed MVP targets</h3><p>Validate baselines, measurement windows and targets with the client before the pilot.</p><div class="target-grid"><div><strong>30%</strong><span>Shorter boarding wait</span></div><div><strong>60%</strong><span>Fewer data-related boarding disruptions</span></div><div><strong>40%</strong><span>Fewer manual service desk interventions</span></div><div><strong>+5 pp</strong><span>Passenger CSAT improvement</span></div><div><strong>3&ndash;5 min</strong><span>Reconciliation and alert SLA</span></div></div></section>
+<section id="customer-model" class="panel value-model"><h2>Annual customer economic benefit</h2><p>Estimate labor capacity released and expected financial losses avoided. Realizing a cash benefit depends on staffing decisions and the losses actually prevented.</p><div class="model-layout"><form id="customer-model-inputs" aria-label="Annual customer economic benefit assumptions"><label>Voyages per year<input id="voyages" name="voyages" type="number" min="0" max="1000000" step="1" required value="250"></label>
+<label>Reconciliation hours saved per voyage<input id="hours" name="hours" type="number" min="0" max="1000000000" step="any" required value="1"></label>
+<label>Reconciliation labor rate ($/hour)<input id="reconRate" name="reconRate" type="number" min="0" max="1000000000" step="any" required value="50"></label>
+<label>Guest exceptions per voyage<input id="exceptions" name="exceptions" type="number" min="0" max="1000000000" step="any" required value="100"></label>
+<label>Guest exception reduction (%)<input id="reduction" name="reduction" type="number" min="0" max="100" step="any" required value="40"></label>
+<label>Minutes per guest exception<input id="minutes" name="minutes" type="number" min="0" max="1000000000" step="any" required value="10"></label>
+<label>Service desk rate ($/hour)<input id="deskRate" name="deskRate" type="number" min="0" max="1000000000" step="any" required value="30"></label>
+<label>Financial incidents per year<input id="incidents" name="incidents" type="number" min="0" max="1000000000" step="any" required value="2"></label>
+<label>Assumed loss per incident ($)<input id="loss" name="loss" type="number" min="0" max="1000000000" step="any" required value="75000"></label>
+<label>Expected financial loss reduction (%)<input id="risk" name="risk" type="number" min="0" max="100" step="any" required value="60"></label><button type="reset">Restore defaults</button></form><div class="model-results" aria-live="polite"><h3>Modeled results</h3><div class="details" id="customer-model-results"></div><p id="customer-model-error" class="model-error" role="status"></p></div></div></section>
+<section class="panel"><h2>Revenue enablement</h2><p>Less time at the service desk gives guests more time for onboard spending and ancillary purchases. A smoother boarding experience may support retention and repeat bookings. Earlier settlement review supports revenue protection.</p><p class="meta">Test these hypotheses against comparable sailings; the benefit model assigns no monetary uplift to them.</p></section>
+<section id="account-model" class="panel value-model"><h2>Factspan account opportunity</h2><p>Unqualified illustrative opportunities. Include each stage once, with one year of enhancement engineering. Revenue and margin depend on qualification, delivery scope and contracting.</p><div class="model-layout"><form id="account-model-inputs" aria-label="Factspan account opportunity assumptions"><label>Land &middot; one-vessel MVP ($)<input id="land" name="land" type="number" min="0" max="1000000000" step="any" required value="114300"></label>
+<label>Expand &middot; fleet deployment ($)<input id="expand" name="expand" type="number" min="0" max="1000000000" step="any" required value="350000"></label>
+<label>Cross-sell &middot; observability, AI and analytics ($)<input id="cross" name="cross" type="number" min="0" max="1000000000" step="any" required value="250000"></label>
+<label>Retain &middot; annual enhancement engineering ($)<input id="retain" name="retain" type="number" min="0" max="1000000000" step="any" required value="180000"></label>
+<label>Assumed blended gross margin (%)<input id="margin" name="margin" type="number" min="0" max="100" step="any" required value="30"></label><button type="reset">Restore defaults</button></form><div class="model-results" aria-live="polite"><h3>Modeled results</h3><div class="details" id="account-model-results"></div><p id="account-model-error" class="model-error" role="status"></p></div></div></section>
+<section id="drio" class="panel"><p class="kicker">Proposed DRIO framework</p><h2>Data Reliability &amp; Intelligent Operations</h2>
+<div class="brief-pair"><div><h3>VOYAGE 360</h3><p>Reference solution for comparing records, classifying discrepancies and routing observations for operational review.</p></div><div><h3>NEXUS OBSERVE</h3><p>Complementary observability reference for the proposed event normalization and investigation design. Integration with VOYAGE 360 remains to be validated.</p></div></div>
+<div class="ip-grid"><div><h3>Implemented in VOYAGE 360</h3><ul><li>MongoDB and PostgreSQL data adapters</li><li>Fingerprint reconciliation and exception classification</li><li>Durable queue and retry</li><li>Alert generation and investigation views</li><li>Dashboard framework and scenario orchestration</li><li>Automated testing</li></ul></div><div><h3>Planned for DRIO</h3><p>Define a common event normalization contract, package adapter interfaces and formalize authorized investigation workflows.</p></div><div><h3>Reuse to validate</h3><p>Prove portability, integration effort, domain rules and measured hours saved in a second engagement.</p></div></div>
+<p><b>Industry candidates</b> &middot; Banking settlements, healthcare eligibility, retail orders, manufacturing inventory, travel bookings and logistics shipment events.</p></section>
+<section id="reuse-model" class="panel value-model"><h2>Subsequent-engagement economics</h2><p>Illustrative subsequent-engagement economics. Adjust the scope that could be reused and the work required to adapt it. Both alternatives use the same hourly rate, direct costs and client price.</p><div class="model-layout"><form id="reuse-model-inputs" aria-label="Subsequent-engagement economics assumptions"><label>Traditional engineering hours<input id="effort" name="effort" type="number" min="0" max="1000000000" step="any" required value="1200"></label>
+<label>Reusable scope (%)<input id="reuse" name="reuse" type="number" min="0" max="100" step="any" required value="60"></label>
+<label>Adaptation effort on reused scope (%)<input id="adapt" name="adapt" type="number" min="0" max="100" step="any" required value="25"></label>
+<label>Engineering cost ($/hour)<input id="rate" name="rate" type="number" min="0" max="1000000000" step="any" required value="60"></label>
+<label>Other direct costs ($)<input id="other" name="other" type="number" min="0" max="1000000000" step="any" required value="8000"></label>
+<label>Reference client price ($)<input id="price" name="price" type="number" min="0" max="1000000000" step="any" required value="114300"></label><button type="reset">Restore defaults</button></form><div class="model-results" aria-live="polite"><h3>Modeled results</h3><div class="details" id="reuse-model-results"></div><div class="effort-bars"><label>Traditional effort <meter id="effort-before" min="0"></meter></label><label>With adaptation <meter id="effort-after" min="0"></meter></label></div><p id="reuse-model-error" class="model-error" role="status"></p></div></div></section>
+<aside class="takeaway"><b>Executive takeaway</b> Validate handling time and losses with the client, then use first-vessel results to qualify fleet expansion and test reuse on the next engagement.</aside>
+</article>
+<article class="view" id="architecture" hidden>
+<div class="view-heading">
+<h1>Architecture Transformation</h1><p>Follow the records, comparison logic and exception handling across shore and ship.</p></div>
+<div class="panel">
+<div class="switch" role="group" aria-label="Architecture view">
+<button type="button" data-diagram="as-is" aria-controls="view-as-is" aria-pressed="true">As-is</button>
+<button type="button" data-diagram="target" aria-controls="view-target" aria-pressed="false">Target enterprise</button>
+<button type="button" data-diagram="prototype" aria-controls="view-prototype" aria-pressed="false">Implemented prototype</button></div>
+<figure id="view-as-is" >
+<div class="canvas" tabindex="0" aria-label="Scrollable architecture diagram">
+<svg viewBox="0 0 750 270" role="img" aria-labelledby="title-as-is"><title id="title-as-is">As-is architecture</title><defs><marker id="arrow-as-is" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#74dec6"/></marker></defs><text class="lane" x="15" y="34">Source / resolution</text><text class="lane" x="270" y="34">Transport / review</text><text class="lane" x="525" y="34">Shipboard operations</text><path class="edge" d="M226 92H266" marker-end="url(#arrow-as-is)"/><path class="edge" d="M481 92H521" marker-end="url(#arrow-as-is)"/><path class="edge" d="M630 125V166" marker-end="url(#arrow-as-is)"/><path class="edge" d="M525 202H485" marker-end="url(#arrow-as-is)"/><path class="edge" d="M270 202H230" marker-end="url(#arrow-as-is)"/>
+<g id="arch-as-is-mongo" class="arch-node" data-state="idle" transform="translate(15 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">MongoDB</text><text class="sub" x="13" y="49">Shore source</text></g>
+<g id="arch-as-is-sync" class="arch-node" data-state="idle" transform="translate(270 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Synchronization</text><text class="sub" x="13" y="49">Business records</text></g>
+<g id="arch-as-is-oracle" class="arch-node" data-state="idle" transform="translate(525 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Oracle</text><text class="sub" x="13" y="49">Shipboard target</text></g>
+<g id="arch-as-is-tools" class="arch-node" data-state="idle" transform="translate(525 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Monitoring tools</text><text class="sub" x="13" y="49">3–4 separate views</text></g>
+<g id="arch-as-is-manual" class="arch-node" data-state="idle" transform="translate(270 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Manual review</text><text class="sub" x="13" y="49">Record comparison</text></g>
+<g id="arch-as-is-gangway" class="arch-node" data-state="idle" transform="translate(15 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Gangway team</text><text class="sub" x="13" y="49">Exception resolution</text></g></svg></div>
+<figcaption>Case-study baseline · Business records synchronize across the satellite link. Staff investigate mismatches manually.</figcaption>
+</figure>
+<figure id="view-target" hidden>
+<div class="canvas" tabindex="0" aria-label="Scrollable architecture diagram">
+<svg viewBox="0 0 750 270" role="img" aria-labelledby="title-target"><title id="title-target">Target enterprise architecture</title><defs><marker id="arrow-target" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#74dec6"/></marker></defs><text class="lane" x="15" y="34">Shore / operations</text><text class="lane" x="270" y="34">Transport / events</text><text class="lane" x="525" y="34">Shipboard compute</text><path class="edge" d="M226 92H266" marker-end="url(#arrow-target)"/><path class="edge" d="M481 92H521" marker-end="url(#arrow-target)"/><path class="edge" d="M630 170V129" marker-end="url(#arrow-target)"/><path class="edge" d="M560 125V146H376V166" marker-end="url(#arrow-target)"/><path class="edge" d="M270 202H230" marker-end="url(#arrow-target)"/>
+<g id="arch-target-mongo" class="arch-node" data-state="idle" transform="translate(15 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">MongoDB / CDC</text><text class="sub" x="13" y="49">Capture source changes</text></g>
+<g id="arch-target-link" class="arch-node" data-state="idle" transform="translate(270 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Secure transport</text><text class="sub" x="13" y="49">Versioned delta manifests</text></g>
+<g id="arch-target-reconcile" class="arch-node" data-state="idle" transform="translate(525 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Reconciliation</text><text class="sub" x="13" y="49">Compare at checkpoint</text></g>
+<g id="arch-target-oracle" class="arch-node" data-state="idle" transform="translate(525 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Oracle</text><text class="sub" x="13" y="49">Local target snapshot</text></g>
+<g id="arch-target-events" class="arch-node" data-state="idle" transform="translate(270 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Durable event log</text><text class="sub" x="13" y="49">Exceptions + checkpoints</text></g>
+<g id="arch-target-alerts" class="arch-node" data-state="idle" transform="translate(15 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Alert processor</text><text class="sub" x="13" y="49">Operational routing</text></g></svg></div>
+<figcaption>Proposed production design · Changes carry a replication position. Shipboard comparison and durable events feed operational alerts.</figcaption>
+</figure>
+<figure id="view-prototype" hidden>
+<div class="canvas" tabindex="0" aria-label="Scrollable architecture diagram">
+<svg viewBox="0 0 750 270" role="img" aria-labelledby="title-prototype"><title id="title-prototype">Implemented prototype architecture</title><defs><marker id="arrow-prototype" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#74dec6"/></marker></defs><text class="lane" x="15" y="34">Shore / alerting</text><text class="lane" x="270" y="34">Link / durable queue</text><text class="lane" x="525" y="34">Ship / worker compute</text><path class="edge" d="M226 92H266" marker-end="url(#arrow-prototype)"/><path class="edge" d="M481 92H521" marker-end="url(#arrow-prototype)"/><path class="edge" d="M630 170V129" marker-end="url(#arrow-prototype)"/><path class="edge" d="M560 125V146H376V166" marker-end="url(#arrow-prototype)"/><path class="edge" d="M270 202H230" marker-end="url(#arrow-prototype)"/>
+<g id="arch-prototype-shore" class="arch-node" data-state="idle" transform="translate(15 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">MongoDB + HTTP</text><text class="sub" x="13" y="49">Snapshot + field HMACs</text></g>
+<g id="arch-prototype-proxy" class="arch-node" data-state="idle" transform="translate(270 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">HTTP exchange</text><text class="sub" x="13" y="49">Optional Toxiproxy</text></g>
+<g id="arch-prototype-dispatcher" class="arch-node" data-state="idle" transform="translate(525 60)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Ship dispatcher</text><text class="sub" x="13" y="49">Claim + compare</text></g>
+<g id="arch-prototype-postgres" class="arch-node" data-state="idle" transform="translate(525 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">PostgreSQL</text><text class="sub" x="13" y="49">Oracle substitute</text></g>
+<g id="arch-prototype-outbox" class="arch-node" data-state="idle" transform="translate(270 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">SQLite outbox</text><text class="sub" x="13" y="49">Queued work / ACK results</text></g>
+<g id="arch-prototype-alerts" class="arch-node" data-state="idle" transform="translate(15 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Alert processor</text><text class="sub" x="13" y="49">Separate SQLite alerts</text></g></svg></div>
+<figcaption>Implemented locally · The ship requests shore fingerprints over HTTP. Toxiproxy can model the satellite link. The dispatcher persists completed results and the invoked alert processor creates observations.</figcaption>
+</figure></div>
+<aside class="takeaway"><b>Executive takeaway</b> A common comparison contract could support fleet rollout while keeping domain-specific resolution with the authorized team.</aside>
+</article>
+<article class="view" id="kpis" hidden>
+<div class="view-heading">
+<h1>Executive KPIs &amp; SLA</h1><p>Compare the operating baseline, observed prototype timings and proposed service objective.</p></div>
+<div class="brief-grid">
+<div class="brief-card">
+<h3>Case-study baseline</h3><strong>≤ 4 hours</strong><p>Manual reconciliation per voyage.</p></div>
+<div class="brief-card">
+<h3>Verified prototype run</h3><strong>160.2453 s</strong><p>Full reconciliation at 128 kbps and configured 600 ms latency.</p></div>
+<div class="brief-card">
+<h3>Proposed production SLA</h3><strong>3–5 minutes</strong><p>From an eligible source change through reconciliation to a durable actionable alert.</p></div></div>
+<div class="brief-pair">
+<div class="panel">
+<h2>Previously verified measurements</h2><dl><dt>Selective reconciliation</dt><dd>1.7857 s</dd><dt>Durable retry</dt><dd>1.5986 s</dd><dt>Reconciled dataset</dt><dd>20,000 records per database</dd><dt>Injected exceptions detected</dt><dd>6 of 6</dd></dl></div>
+<div class="panel">
+<h2>SLA evidence still required</h2><p>Measure source-change time and alert persistence time for the same observation. Include queueing, link outages, retries and rule processing.</p><p class="notice">These are historical prototype runs. Processing durations alone cannot establish end-to-end SLA compliance or current system health.</p><a class="textlink" href="#freshness">Review operational data freshness</a></div></div>
+<aside class="takeaway"><b>Executive takeaway</b> Pair the technical alert clock with passenger wait time and service desk demand before making a fleet investment decision.</aside>
+</article>
+<article class="view" id="laboratory" hidden>
+<div class="view-heading"><h1>Live Simulation Laboratory</h1><p>Run an isolated shore-to-ship comparison and investigate its recorded observations.</p></div>
+<div class="panel lab-console"><div class="sectionhead"><h2>Scenario control</h2><span id="lab-stage" class="tag" role="status">Connecting</span></div>
+<div class="lab-controls"><label>Scenario<select id="lab-scenario" disabled></select></label>
+<label>Dataset size<select id="lab-size" disabled></select></label><button type="button" id="lab-start" disabled>Run scenario</button>
+<button type="button" id="lab-reset" disabled>Reset selection</button></div>
+<p><b>Expected outcome</b> &middot; <span id="lab-expected">Select a scenario.</span></p>
+<div id="lab-feedback" role="status"></div><button id="lab-connect" hidden>Reconnect to laboratory</button></div>
+<section id="network-resilience" class="panel"><div class="sectionhead"><h2>Restricted-network resilience</h2><span class="tag" id="net-state">Checking runner</span></div>
+<div class="net-path" aria-label="Restricted network architecture">
+<span>Shore HTTP / MongoDB</span><span id="net-link">Dedicated proxy</span><span>Ship comparison / PostgreSQL</span><span id="net-storage">Durable queue / alerts</span></div>
+<div id="net-buttons" class="tools"></div><p role="status" id="net-feedback"></p>
+<div class="brief-pair"><div><h3>Route and durable message</h3><div class="details" id="net-queue"></div></div>
+<div><h3>Measured execution</h3><div class="details" id="net-result"></div></div></div>
+<h3>Execution timeline</h3><ol id="net-events"></ol><div id="net-impacts"></div>
+<p class="meta">Customer target: 180&ndash;300 seconds. These discrepancies have no known source-change timestamp. Full comparison measures processing only.</p>
+<p class="meta">Customer experience: review boarding exceptions. Revenue growth: qualify settlement protection with the client. Reusable IP: validate the durable retry workflow on another vessel. Commercial projections remain in the business value model.</p>
+</section>
+<div class="sectionhead subheading"><h2>Current run evidence</h2><button id="lab-download" disabled>Download evidence</button></div>
+<p id="lab-identity" class="meta">No run selected</p>
+<div class="lab-flow panel" aria-label="Local sandbox architecture"></div>
+<div id="lab-kpis" class="lab-kpis panel"></div>
+<div class="brief-pair"><div class="panel"><h2>Local sandbox SLA</h2><p id="lab-assessment"></p>
+<meter id="lab-meter" min="0" max="300" low="180" high="300" optimum="0" aria-label="Source change to alert duration in seconds" hidden></meter>
+<p class="meta">Customer thresholds &middot; 180 s / 300 s</p><p class="meta">Production end-to-end SLA remains unverified. The historical constrained-network benchmark is available under <a href="#kpis">Executive KPIs &amp; SLA</a>.</p></div>
+<div class="panel"><h2>Dispatch &amp; processing</h2><div class="details" id="lab-processing"></div></div></div>
+<section class="panel"><div class="sectionhead"><h2>Execution timeline</h2><button id="lab-replay" disabled>Replay recorded events</button></div>
+<div id="lab-steps" hidden><button id="lab-back">Previous event</button> <button id="lab-forward">Next event</button> <span id="lab-position"></span></div>
+<ol id="lab-events"></ol></section>
+<section class="panel"><h2>Current-run alert investigation</h2><div id="lab-alerts"></div></section>
+<aside class="takeaway"><b>Executive takeaway</b> Use each detected exception to identify the team that can prevent a guest disruption or protect settlement integrity.</aside>
+</article>
+<article class="view" id="proposal" hidden>
+<div class="view-heading">
+<h1>MVP &amp; Commercial Proposal</h1><p>Illustrative MVP estimate for a six-week shore-to-ship delivery engagement.</p></div>
+<div class="brief-grid">
+<div class="brief-card">
+<h3>Delivery window</h3><strong>6 weeks</strong><p>5 average FTE × 40 hours per week × 6 weeks = 1,200 engineering hours.</p></div>
+<div class="brief-card">
+<h3>Estimated delivery cost</h3><strong>$80,000</strong><p>Assumed blended delivery cost of approximately $66.67 per engineering hour.</p></div>
+<div class="brief-card">
+<h3>Indicative client price</h3><strong>$114,300</strong><p>Target gross margin of 30%, calculated as (price − cost) / price.</p></div></div><h2 class="subheading">Account growth strategy</h2>
+<div class="brief-grid">
+<div class="panel"><p class="kicker">Land</p>
+<h2>One voyage workflow</h2><p>Validate the data contract, reconciliation controls and operator acceptance on a constrained link.</p></div>
+<div class="panel"><p class="kicker">Expand</p>
+<h2>Fleet rollout</h2><p>Extend the accepted controls to more ships and domains, with deployment and recovery playbooks.</p></div>
+<div class="panel"><p class="kicker">Cross-sell</p>
+<h2>Data reliability services</h2><p>Offer fleet-wide observability, compliance reporting and governed exception analytics.</p></div></div><p class="meta">Planning assumptions use a 40-hour workweek and a constant average team size. Validate scope, integration costs and pricing before contracting.</p>
+<aside class="takeaway"><b>Executive takeaway</b> Gate fleet expansion on pilot outcomes, delivery margin and evidence that components can be adapted economically. <a href="#account-model">Model the account opportunity</a>.</aside>
+</article>
+<article class="view" id="operations" hidden>
+<div class="heading"><div>
+<h1>Operations Command Center</h1><p>Shore-to-ship reconciliation &amp; exception review</p></div>
+<div class="tools"><label><input type="checkbox" id="auto"> Refresh every 30 s</label>
+<button id="refresh">↻ &nbsp;Refresh</button></div></div>
+<nav aria-label="Dashboard sections"><a href="#overview">Executive overview</a><a href="#alerts">Operational alerts</a><a href="#investigation">Intelligent investigation</a><a href="#performance">Performance</a><a href="#queue">Queue health</a></nav>
+<div id="warning" role="status"></div>
+<section id="overview">
+<div class="sectionhead">
+<h2>Executive overview</h2><span class="tag" id="scope">Full reconciliation</span></div>
+<div class="overviewgrid">
+<div class="primary">
+<div class="flow"><span>◉ &nbsp; Shore</span><i></i><span>Ship &nbsp; ◉</span></div><div id="records" class="metrics"></div></div>
+<div class="panel">
+<h3>Full reconciliation performance</h3><div id="fullmetrics" class="details"></div></div></div><p class="meta" id="reportdate"></p></section>
+<section id="alerts">
+<div class="sectionhead">
+<h2>Operational alerts</h2><span class="muted">Persisted observations</span></div><div id="alertmetrics" class="metrics strip"></div>
+<div class="charts">
+<div class="panel">
+<h3>Observations by domain</h3><div id="domains"></div></div>
+<div class="panel">
+<h3>Observations by exception type</h3><div id="types"></div></div></div>
+<div class="panel ledger">
+<h3>Alert observations</h3>
+<div class="filters"><label>Record ID<input type="search" id="q" placeholder="Search record ID" maxlength="128"></label><label>Severity<select id="severity"></select></label><label>Domain<select id="domain"></select></label><label>Exception type<select id="exception_type"></select></label></div>
+<div class="tablewrap" tabindex="0" aria-label="Scrollable alert observations"><table><thead><tr><th>Record / domain</th><th>Severity / status</th><th>Exception / changed fields</th><th>Recommended action</th><th>Source result / alert created</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span id="page" aria-live="polite"></span><div>
+<button id="prev">Previous</button> <button id="next">Next</button></div></div></div></section>
+<div class="pair">
+<section id="performance" class="panel">
+<h2>Reconciliation performance</h2><p class="meta" id="latest"></p><div id="perfmetrics" class="details"></div></section>
+<section id="queue" class="panel">
+<h2>Queue health</h2><p class="meta">Persisted dispatch state</p><div id="queuemetrics" class="details"></div>
+<h3>Benchmark &amp; engineering evidence</h3><div id="evidence" class="details"></div></section></div>
+<section id="investigation" class="panel">
+<div class="sectionhead"><div><h2>Intelligent investigation</h2><p class="meta">Review saved evidence with deterministic rules.</p></div>
+<button id="investigate" type="button">Investigate</button></div>
+<p id="case-status" role="status">Select Investigate to retrieve observations.</p>
+<div id="case-workspace" hidden>
+<label for="case-choice">Investigation case</label><select id="case-choice"></select>
+<p id="case-context" class="meta"></p>
+<div class="brief-pair">
+<div><h3>Correlated event timeline</h3><ol id="case-events"></ol></div>
+<div><h3>Persisted alert evidence</h3><ul id="case-alerts"></ul>
+<h3>Potential service impact</h3><p class="meta">Each arrow points from a business service to a modeled dependency. Actual disruption requires operator confirmation.</p><ul id="case-impact"></ul></div></div>
+<div class="brief-pair">
+<div><h3>Assessment</h3><p id="case-hypothesis"></p><ul id="case-citations"></ul><h3>Evidence still needed</h3><ul id="case-gaps"></ul></div>
+<div><h3>Recommended runbook</h3><p id="case-owner"></p><p id="case-action"></p><p id="case-approval" class="notice"></p></div></div>
+<details><summary>Potential strategic impact</summary>
+<p><b>Passenger experience</b> Confirm boarding delays and service desk demand with embarkation staff before estimating a satisfaction impact.</p>
+<p><b>Revenue protection and Factspan growth</b> Verify settlement exposure with finance. A validated pilot could support a fleet rollout.</p>
+<p><b>Reusable engineering</b> Evaluate the event contract, correlation rules and approval boundary for NEXUS OBSERVE and other customers.</p></details>
+</div></section>
+<section id="freshness" class="panel">
+<h2>Data freshness</h2><p class="notice">Historical evidence. An acknowledged result does not establish current database or network health. Refresh reads saved observations.</p><div id="dates" class="details"></div></section>
+<aside class="takeaway"><b>Executive takeaway</b> Use persisted observations to prioritize follow-up. Confirm resolution and passenger outcomes with the operating team.</aside>
+</article></main></body></html>
+

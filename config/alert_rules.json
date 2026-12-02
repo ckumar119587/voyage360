@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {"domain": "financial", "type": "MISSING_ON_SHIP", "severity": "CRITICAL"},
+    {"domain": "financial", "type": "FIELD_MISMATCH", "severity": "CRITICAL"},
+    {"domain": "kyc", "type": "FIELD_MISMATCH", "field": "payload.photo_hash", "severity": "CRITICAL"},
+    {"domain": "voyage", "type": "FIELD_MISMATCH", "field": "payload.status", "severity": "CRITICAL"},
+    {"domain": "guest", "type": "STALE_SHIP", "severity": "HIGH"},
+    {"domain": "guest", "type": "UNEXPECTED_ON_SHIP", "severity": "HIGH"},
+    {"type": "MISSING_ON_SHIP", "severity": "HIGH"},
+    {"type": "FIELD_MISMATCH", "severity": "MEDIUM"}
+  ],
+  "default_severity": "MEDIUM"
+}
