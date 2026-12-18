@@ -2,8 +2,7 @@
 'use strict';
 const assert=require('node:assert/strict'), fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const {webcrypto}=require('node:crypto');
-const html=fs.readFileSync(path.join(__dirname,'../web/architecture-options.html'),'utf8');
-const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const script=fs.readFileSync(path.join(__dirname,'../web/architecture-options.js'),'utf8');
 const context={module:{exports:{}},crypto:webcrypto,TextEncoder,Uint8Array,console};
 vm.createContext(context);vm.runInContext(script,context);
 const {evaluate,transferModel}=context.module.exports;

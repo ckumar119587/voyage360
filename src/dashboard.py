@@ -21,6 +21,11 @@ DATA = Path("/app/data/generated")
 WEB = Path(__file__).resolve().parents[1] / "web"
 ASSETS = {"/": ("index.html", "text/html"), "/styles.css": ("styles.css", "text/css"),
           "/app.js": ("app.js", "text/javascript")}
+ASSETS.update({
+    "/architecture-options.html": ("architecture-options.html", "text/html"),
+    "/architecture-options.css": ("architecture-options.css", "text/css"),
+    "/architecture-options.js": ("architecture-options.js", "text/javascript"),
+})
 FULL = {"FULL_SNAPSHOT_SIMULATION", "DISTRIBUTED_FIELD_RECONCILIATION"}
 SELECTIVE = {"DURABLE_SELECTIVE_RECONCILIATION", "SELECTIVE_DISTRIBUTED_RECONCILIATION"}
 STATES = ("PENDING", "PROCESSING", "ACKED", "FAILED")
