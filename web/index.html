@@ -64,7 +64,11 @@
 <div class="switch" role="group" aria-label="Architecture view">
 <button type="button" data-diagram="as-is" aria-controls="view-as-is" aria-pressed="true">As-is</button>
 <button type="button" data-diagram="target" aria-controls="view-target" aria-pressed="false">Target enterprise</button>
-<button type="button" data-diagram="prototype" aria-controls="view-prototype" aria-pressed="false">Implemented prototype</button></div>
+<button type="button" data-diagram="prototype" aria-controls="view-prototype" aria-pressed="false">Implemented prototype</button>
+<button type="button" data-diagram="option-a" aria-controls="view-option-a" aria-pressed="false">A: Full comparison</button>
+<button type="button" data-diagram="option-b" aria-controls="view-option-b" aria-pressed="false">B: Optimize sync</button>
+<button type="button" data-diagram="option-c" aria-controls="view-option-c" aria-pressed="false">C: Edge assurance</button>
+<button type="button" data-diagram="option-d" aria-controls="view-option-d" aria-pressed="false">D: Migration</button></div>
 <figure id="view-as-is" >
 <div class="canvas" tabindex="0" aria-label="Scrollable architecture diagram">
 <svg viewBox="0 0 750 270" role="img" aria-labelledby="title-as-is"><title id="title-as-is">As-is architecture</title><defs><marker id="arrow-as-is" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#74dec6"/></marker></defs><text class="lane" x="15" y="34">Source / resolution</text><text class="lane" x="270" y="34">Transport / review</text><text class="lane" x="525" y="34">Shipboard operations</text><path class="edge" d="M226 92H266" marker-end="url(#arrow-as-is)"/><path class="edge" d="M481 92H521" marker-end="url(#arrow-as-is)"/><path class="edge" d="M630 125V166" marker-end="url(#arrow-as-is)"/><path class="edge" d="M525 202H485" marker-end="url(#arrow-as-is)"/><path class="edge" d="M270 202H230" marker-end="url(#arrow-as-is)"/>
@@ -97,7 +101,201 @@
 <g id="arch-prototype-outbox" class="arch-node" data-state="idle" transform="translate(270 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">SQLite outbox</text><text class="sub" x="13" y="49">Queued work / ACK results</text></g>
 <g id="arch-prototype-alerts" class="arch-node" data-state="idle" transform="translate(15 170)"><rect width="211" height="65" rx="8"/><text x="13" y="28">Alert processor</text><text class="sub" x="13" y="49">Separate SQLite alerts</text></g></svg></div>
 <figcaption>Implemented locally · The ship requests shore fingerprints over HTTP. Toxiproxy can model the satellite link. The dispatcher persists completed results and the invoked alert processor creates observations.</figcaption>
-</figure></div>
+</figure>
+<figure id="view-option-a" hidden>
+<div class="canvas" tabindex="0" aria-label="Scrollable architecture diagram">
+<svg viewBox="0 0 750 270" role="img" aria-labelledby="title-option-a">
+<title id="title-option-a">Option A - Central full comparison</title>
+<defs>
+<marker id="arrow-option-a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+<path d="M0 0L6 3 0 6Z" fill="#74dec6"/>
+</marker>
+</defs>
+<text class="lane" x="15" y="34">Shore data</text>
+<text class="lane" x="270" y="34">Central processing</text>
+<text class="lane" x="525" y="34">Shipboard data</text>
+<path class="edge" d="M226 92H266" marker-end="url(#arrow-option-a)"/>
+<path class="edge" d="M525 92H485" marker-end="url(#arrow-option-a)"/>
+<path class="edge" d="M376 125V166" marker-end="url(#arrow-option-a)"/>
+<path class="edge" d="M270 202H230" marker-end="url(#arrow-option-a)"/>
+<g class="arch-node" data-state="idle" transform="translate(15 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Shore MongoDB</text>
+<text class="sub" x="13" y="49">Complete source data</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Central comparator</text>
+<text class="sub" x="13" y="49">Raw record comparison</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(525 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Ship Oracle</text>
+<text class="sub" x="13" y="49">Complete target data</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Exception report</text>
+<text class="sub" x="13" y="49">Mismatch classification</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(15 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Operations team</text>
+<text class="sub" x="13" y="49">Authorized resolution</text>
+</g>
+</svg></div><figcaption>Option A: Dry alternative. Full raw data comparison may increase bandwidth consumption and sensitive-data exposure.</figcaption></figure>
+<figure id="view-option-b" hidden>
+<div class="canvas" tabindex="0" aria-label="Scrollable architecture diagram">
+<svg viewBox="0 0 750 270" role="img" aria-labelledby="title-option-b">
+<title id="title-option-b">Option B - Optimized synchronization</title>
+<defs>
+<marker id="arrow-option-b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+<path d="M0 0L6 3 0 6Z" fill="#74dec6"/>
+</marker>
+</defs>
+<text class="lane" x="15" y="34">Shore source</text>
+<text class="lane" x="270" y="34">Existing sync</text>
+<text class="lane" x="525" y="34">Shipboard target</text>
+<path class="edge" d="M226 92H266" marker-end="url(#arrow-option-b)"/>
+<path class="edge" d="M481 92H521" marker-end="url(#arrow-option-b)"/>
+<path class="edge" d="M630 125V166" marker-end="url(#arrow-option-b)"/>
+<path class="edge" d="M525 202H485" marker-end="url(#arrow-option-b)"/>
+<path class="edge" d="M270 202H230" marker-end="url(#arrow-option-b)"/>
+<path class="edge" d="M120 125V145H376V166" marker-end="url(#arrow-option-b)"/>
+<g class="arch-node" data-state="idle" transform="translate(15 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">MongoDB / CDC</text>
+<text class="sub" x="13" y="49">Capture source changes</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Enhanced sync</text>
+<text class="sub" x="13" y="49">Actual changes over link</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(525 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Ship Oracle</text>
+<text class="sub" x="13" y="49">Committed target data</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(525 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Target read-back</text>
+<text class="sub" x="13" y="49">Recompute fingerprints</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Verify + sweep</text>
+<text class="sub" x="13" y="49">Expected vs committed</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(15 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Exception alerts</text>
+<text class="sub" x="13" y="49">Operational resolution</text>
+</g>
+</svg></div><figcaption>Option B: Proposed integrated verification architecture. Browser simulation demonstrates the concept; native CDC and customer-engine integration remain unvalidated.</figcaption></figure>
+<figure id="view-option-c" hidden>
+<div class="canvas" tabindex="0" aria-label="Scrollable architecture diagram">
+<svg viewBox="0 0 750 380" role="img" aria-labelledby="title-option-c">
+<title id="title-option-c">Option C - Independent edge assurance</title>
+<defs>
+<marker id="arrow-option-c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+<path d="M0 0L6 3 0 6Z" fill="#74dec6"/>
+</marker>
+</defs>
+<text class="lane" x="15" y="34">Shore source</text>
+<text class="lane" x="270" y="34">Independent control</text>
+<text class="lane" x="525" y="34">Shipboard target</text>
+<path class="edge" d="M226 92H266" marker-end="url(#arrow-option-c)"/>
+<path class="edge" d="M481 92H521" marker-end="url(#arrow-option-c)"/>
+<path class="edge" d="M120 125V166" marker-end="url(#arrow-option-c)"/>
+<path class="edge" d="M630 125V166" marker-end="url(#arrow-option-c)"/>
+<path class="edge" d="M226 202H266" marker-end="url(#arrow-option-c)"/>
+<path class="edge" d="M525 202H485" marker-end="url(#arrow-option-c)"/>
+<path class="edge" d="M376 235V276" marker-end="url(#arrow-option-c)"/>
+<g class="arch-node" data-state="idle" transform="translate(15 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Shore MongoDB</text>
+<text class="sub" x="13" y="49">Source records</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Existing sync</text>
+<text class="sub" x="13" y="49">Unmodified data movement</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(525 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Ship Oracle</text>
+<text class="sub" x="13" y="49">Committed target records</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(15 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Shore fingerprints</text>
+<text class="sub" x="13" y="49">Compact manifest</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(525 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Ship fingerprints</text>
+<text class="sub" x="13" y="49">Local committed state</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Edge reconciliation</text>
+<text class="sub" x="13" y="49">Compare aligned state</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 280)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Queue + alerts</text>
+<text class="sub" x="13" y="49">Durable exception handling</text>
+</g>
+</svg></div><figcaption>Option C: Independent assurance preserves the existing synchronization path. The live synthetic prototype uses MongoDB and PostgreSQL with a constrained network.</figcaption></figure>
+<figure id="view-option-d" hidden>
+<div class="canvas" tabindex="0" aria-label="Scrollable architecture diagram">
+<svg viewBox="0 0 750 270" role="img" aria-labelledby="title-option-d">
+<title id="title-option-d">Option D - Platform migration</title>
+<defs>
+<marker id="arrow-option-d" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+<path d="M0 0L6 3 0 6Z" fill="#74dec6"/>
+</marker>
+</defs>
+<text class="lane" x="15" y="34">Discovery</text>
+<text class="lane" x="270" y="34">Transition</text>
+<text class="lane" x="525" y="34">Target platform</text>
+<path class="edge" d="M226 92H266" marker-end="url(#arrow-option-d)"/>
+<path class="edge" d="M481 92H521" marker-end="url(#arrow-option-d)"/>
+<path class="edge" d="M630 125V166" marker-end="url(#arrow-option-d)"/>
+<path class="edge" d="M525 202H485" marker-end="url(#arrow-option-d)"/>
+<path class="edge" d="M270 202H230" marker-end="url(#arrow-option-d)"/>
+<g class="arch-node" data-state="idle" transform="translate(15 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Assess current sync</text>
+<text class="sub" x="13" y="49">Capability and risk</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Shadow replication</text>
+<text class="sub" x="13" y="49">Parallel data movement</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(525 60)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">New sync platform</text>
+<text class="sub" x="13" y="49">Proposed target</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(525 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Validate target</text>
+<text class="sub" x="13" y="49">Parity and replay tests</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(270 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Cutover approval</text>
+<text class="sub" x="13" y="49">Gated authorization</text>
+</g>
+<g class="arch-node" data-state="idle" transform="translate(15 170)">
+<rect width="211" height="65" rx="8"/>
+<text x="13" y="28">Operate / rollback</text>
+<text class="sub" x="13" y="49">Controlled transition</text>
+</g>
+</svg></div><figcaption>Option D: Dry migration plan only. Requires discovery, validation, security approval, operational readiness and tested rollback.</figcaption></figure></div>
 <aside class="takeaway"><b>Executive takeaway</b> A common comparison contract could support fleet rollout while keeping domain-specific resolution with the authorized team.</aside>
 </article>
 <article class="view" id="kpis" hidden>
