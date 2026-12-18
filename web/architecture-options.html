@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOYAGE360 — Architecture options lab</title>
+<style>
+:root{--navy:#17354b;--teal:#087f79;--ink:#18364d;--muted:#52697b;--bg:#f2f6fa;--border:#d3dfe7;--amber:#925b10;--red:#a53d35}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}header{background:var(--navy);color:#fff;padding:26px max(24px,5vw)}header h1{font-size:clamp(24px,3vw,34px);margin:0}header p{margin:6px 0 0;color:#dbe8f1}main{max-width:1280px;margin:auto;padding:24px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}button,select,input{font:inherit}button,.link{border:1px solid #b7cbd7;background:white;color:var(--ink);padding:11px 15px;border-radius:7px;cursor:pointer;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e4a527;outline-offset:2px}nav button{text-align:left;font-weight:650}nav button[aria-selected=true],button.primary,.link{background:var(--teal);color:white;border-color:var(--teal)}nav button span{display:block;font-size:12px;font-weight:400;margin-top:4px}button:disabled{opacity:.55;cursor:wait}.panel{background:white;border:1px solid var(--border);border-radius:10px;margin-bottom:14px;padding:20px}.panel h2{font-size:23px;margin:0 0 6px}.panel h3{margin:0 0 8px;font-size:17px}.tag{display:inline-block;font-size:12px;font-weight:700;color:#11665c;background:#e7f5f1;border-radius:4px;padding:3px 8px;margin:0 0 8px}.dry{background:#fff1dc;color:#80530d}.flow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;align-items:center}.flow span{padding:8px 12px;background:#edf3f7;border:1px solid var(--border);border-radius:5px;font-weight:600}.flow b{color:var(--teal)}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}select,input[type=number]{background:white;color:var(--ink);border:1px solid #b7cbd7;padding:8px;border-radius:5px;max-width:100%}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{border:1px solid var(--border);border-radius:8px;padding:14px}.metric strong{display:block;font-size:21px;margin:4px 0}.good{color:var(--teal)}.bad{color:var(--red)}.warn{color:var(--amber)}.muted{color:var(--muted);font-size:13px}.notice{margin-top:14px;padding:12px;border-left:4px solid var(--teal);background:#eef8f5}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:9px;border-bottom:1px solid var(--border)}th{background:var(--navy);color:white;font-size:13px}tr.diff td{background:#fff1dc}label.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px;border:1px solid var(--border);border-radius:5px}input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;flex:none;margin-top:3px}[hidden]{display:none!important}.bar{height:9px;background:#e5edf1;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}footer{color:var(--muted);font-size:13px;margin:20px 0}a.link{display:inline-block}.error{color:var(--red)}@media(max-width:780px){nav,.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:460px){nav,.grid{grid-template-columns:1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+<header><h1>VOYAGE360 Architecture options lab</h1><p>Compare deployment choices on synthetic records. Keep the live Option C laboratory unchanged.</p></header>
+<main>
+<nav aria-label="Architecture options">
+<button data-tab="a" aria-selected="false">A. Central raw comparison<span>Dry model</span></button>
+<button data-tab="b" aria-selected="true">B. Optimize existing sync<span>Executable toy model</span></button>
+<button data-tab="c" aria-selected="false">C. Edge assurance<span>Existing live Docker lab</span></button>
+<button data-tab="d" aria-selected="false">D. Replace sync<span>Dry migration plan</span></button>
+</nav>
+<section id="a" hidden>
+<div class="panel"><span class="tag dry">DRY MODEL — NOT A NETWORK RUN</span><h2>Central raw comparison</h2><p>Send complete comparison data to a central comparator. This is a reference alternative, not the existing replication engine.</p><div class="flow"><span>Shore raw records</span><b>→</b><span>Constrained link</span><b>→</b><span>Central comparator</span><b>←</b><span>Ship records</span></div>
+<div class="toolbar"><label>Unidirectional payload (decimal MB) <input id="mb" type="number" min="0.1" max="1000" step="0.1" value="20"></label><label>Link (kbps) <input id="kbps" type="number" min="1" max="1000000" value="128"></label><label>Exchange budget (s) <input id="budget" type="number" min="1" max="3600" value="190"></label></div>
+<div class="grid"><div class="metric">Ideal transfer<strong id="rawtime"></strong><span class="muted">No protocol overhead</span></div><div class="metric">Budget capacity<strong id="cap"></strong><span class="muted">Decimal MB</span></div><div class="metric">Required reduction<strong id="required"></strong><span class="muted">Before overhead</span></div><div class="metric">Comparison<strong id="budgetstatus"></strong><span class="muted">Transfer only</span></div></div>
+<p class="notice">Formula: MB × 8,000 ÷ kbps = seconds. Raw data transfer and privacy are major considerations. Actual throughput, competing traffic, directionality and capture/alert clocks must be measured.</p>
+</div></section>
+<section id="b">
+<div class="panel"><span class="tag">SYNTHETIC EXECUTABLE MODEL — NO DATABASE WRITES</span><h2>Optimize existing synchronization</h2><p>Apply actual changed values (and deletes), then independently recompute the hash of the committed target. A successful ACK is not proof that the business state is correct.</p>
+<div class="flow"><span>Source change batch</span><b>→</b><span>Apply + ACK</span><b>→</b><span>Target read-back</span><b>→</b><span>HMAC comparison</span><b>→</b><span>Periodic inventory sweep</span></div>
+<div class="toolbar"><label for="scenario">Inject scenario</label><select id="scenario"></select><button id="run" class="primary">Run comparison</button><button id="next">Next scenario</button><span id="progress" aria-live="polite" class="muted"></span></div><p id="scenario-desc"></p>
+<div class="grid" id="results" aria-live="polite"></div><p class="notice" id="explanation"></p></div>
+<div class="panel"><h3>Committed-state evidence</h3><p class="muted">Real HMAC-SHA256 computed in the browser with a synthetic fixed key. Short digest prefixes are displayed. G01/G02 updated, G03 deleted; full sweep also checks untouched keys.</p><div class="tablewrap"><table><thead><tr><th>Record</th><th>Batch key?</th><th>Shore</th><th>Ship</th><th>Shore HMAC</th><th>Ship HMAC</th><th>Comparison</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+<section id="c" hidden><div class="panel"><span class="tag">EXISTING LIVE SYNTHETIC DOCKER LAB</span><h2>Independent edge assurance</h2><p>Keep the original data movement intact. Observe both committed states and exchange compact evidence through the dedicated constrained route.</p><div class="flow"><span>Shore MongoDB</span><b>→</b><span>Shore manifest</span><b>→</b><span>Toxiproxy</span><b>→</b><span>Ship comparison</span><b>→</b><span>Durable outbox + alerts</span></div><div class="grid"><div class="metric">Archived full run<strong>160.12 s</strong><span class="muted">20,000 per side; comparison only</span></div><div class="metric">Archived app-body reduction<strong>44.46%</strong><span class="muted">Not full wire bytes</span></div><div class="metric">Seeded exceptions<strong>6</strong><span class="muted">Known fixture</span></div><div class="metric">Outage recovery<strong>ACK #2</strong><span class="muted">Prior selective run</span></div></div>
+<p class="notice">Open the running local lab in a separate tab. This page does not call, alter or verify the running Docker services. Actual production Oracle, satellite and source-change-to-alert SLA remain unvalidated.</p>
+<div class="toolbar"><label>Local dashboard port <input id="port" type="number" min="1" max="65535" value="8092"></label><a id="live" class="link" href="http://127.0.0.1:8092/#laboratory" target="_blank" rel="noopener noreferrer">Open live Option C</a></div>
+</div></section>
+<section id="d" hidden><div class="panel"><span class="tag dry">DRY PLANNING EXERCISE — NO MIGRATION</span><h2>Replace synchronization platform</h2><p>Consider a replacement only when discovery proves the existing engine cannot meet mandatory requirements. The exercise models a gated cutover decision; it never executes it.</p><div class="flow"><span>Assess</span><b>→</b><span>Shadow replicate</span><b>→</b><span>Reconcile and test</span><b>→</b><span>Authorize cutover</span><b>→</b><span>Rollback / operate</span></div>
+<h3>Cutover readiness simulation</h3><div id="gates"></div><div class="bar"><i id="bar" style="width:0%"></i></div><p id="gate-status" aria-live="polite"></p><button id="reset-gates">Reset dry exercise</button><p class="notice">Even if all simulated gates pass, real change authorization, security and business sign-off remain mandatory. A side-by-side shadow path and tested rollback reduce—but do not eliminate—migration risk.</p></div></section>
+<footer>All records and outcomes in A/B/D are synthetic or modeled. B is not native database CDC or integration with a customer's actual engine. Option C is an existing separately running engineering prototype. Same algorithms do not imply identical deployment risks.</footer>
+</main>
+<script>
+'use strict';
+const SCENARIOS=[
+ ['healthy','Healthy sync','All intended updates and the deletion are committed correctly.'],
+ ['apply','Apply error despite successful ACK','The apply step writes the wrong G01 amount.'],
+ ['late','Post-ACK drift','An unrelated G04 amount changes after ACK; a touched-key check misses it.'],
+ ['missing','Missing touched record','G02 disappears despite a successful ACK.'],
+ ['unexpected','Unexpected ship record','G07 appears outside the change batch. A full inventory sweep is needed.'],
+ ['same','Shared business-rule error','Both sides agree on a negative settlement. Hash equality is not business correctness.'],
+ ['lag','Replication still in flight','Target watermark is behind; defer the comparison until aligned.']
+];
+const TOUCHED=['G01','G02','G03'];
+const ordinary=v=>JSON.parse(JSON.stringify(v));
+function canonical(record){return JSON.stringify(Object.fromEntries(Object.entries(record).sort(([a],[b])=>a<b?-1:a>b?1:0)))}
+async function makeHasher(){
+ if(!globalThis.crypto?.subtle)throw Error('Web Crypto unavailable. Open in modern Edge/Chrome from a file or serve via localhost.');
+ const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode('VOYAGE360-synthetic-demo-key-not-for-production'),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return async record=>record===undefined?'—':Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,enc.encode(canonical(record)))),x=>x.toString(16).padStart(2,'0')).join('');
+}
+function makeFixture(id){
+ if(!SCENARIOS.some(x=>x[0]===id))throw Error('Unsupported scenario');
+ const initial=Object.fromEntries(Array.from({length:6},(_,i)=>['G0'+(i+1),{amount_minor:(i+1)*1000,version:1,status:'READY'}]));
+ const shore=ordinary(initial),ship=ordinary(initial);
+ const batch=[{op:'upsert',key:'G01',record:{amount_minor:1250,version:2,status:'READY'}},{op:'upsert',key:'G02',record:{amount_minor:2200,version:2,status:'READY'}},{op:'delete',key:'G03'}];
+ for(const event of batch){
+  if(event.op==='delete'){delete shore[event.key];delete ship[event.key]}
+  else {shore[event.key]=ordinary(event.record);ship[event.key]=ordinary(event.record)}
+ }
+ if(id==='apply')ship.G01.amount_minor=1200;
+ if(id==='late')ship.G04.amount_minor=4100;
+ if(id==='missing')delete ship.G02;
+ if(id==='unexpected')ship.G07={amount_minor:7000,version:1,status:'READY'};
+ if(id==='same')shore.G01.amount_minor=ship.G01.amount_minor=-100;
+ if(id==='lag')ship.G01=ordinary(initial.G01);
+ return {shore,ship,batch,aligned:id!=='lag'};
+}
+async function evaluate(id){
+ const f=makeFixture(id),hash=await makeHasher();
+ const keys=[...new Set([...Object.keys(f.shore),...Object.keys(f.ship),...TOUCHED])].sort();
+ const rows=await Promise.all(keys.map(async key=>{const s=f.shore[key],t=f.ship[key],hs=await hash(s),ht=await hash(t);return {key,touched:TOUCHED.includes(key),s,t,hs,ht,issue:hs===ht?null:s===undefined?'Unexpected on ship':t===undefined?'Missing on ship':'Fingerprint mismatch'}}));
+ const faults=rows.filter(r=>r.issue);
+ return {...f,rows,touched:f.aligned?faults.filter(r=>r.touched):[],sweep:f.aligned?faults:[],domain:f.aligned?Object.keys(f.ship).filter(k=>f.ship[k].amount_minor<0):[]};
+}
+function transferModel(mb,kbps,budget){
+ if(![mb,kbps,budget].every(x=>Number.isFinite(x)&&x>0))return null;
+ const time=mb*8000/kbps,capacity=kbps*budget/8000;
+ return {time,capacity,reduction:Math.max(0,1-capacity/mb)*100,within:time<=budget};
+}
+if(typeof module!=='undefined')module.exports={SCENARIOS,makeFixture,evaluate,transferModel};
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+function show(tab){for(const t of ['a','b','c','d'])$(t).hidden=t!==tab;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+function redrawA(){const m=transferModel(+$('mb').value,+$('kbps').value,+$('budget').value);$('rawtime').textContent=m?m.time.toLocaleString(undefined,{maximumFractionDigits:1})+' s':'—';$('cap').textContent=m?m.capacity.toFixed(2)+' MB':'—';$('required').textContent=m?m.reduction.toFixed(1)+'%':'—';$('budgetstatus').textContent=m?(m.within?'Within budget':'Exceeds budget'):'Invalid input';$('budgetstatus').className=m?(m.within?'good':'bad'):'warn'}
+for(const id of ['mb','kbps','budget'])$(id).addEventListener('input',redrawA);redrawA();
+for(const [id,name] of SCENARIOS){const o=document.createElement('option');o.value=id;o.textContent=name;$('scenario').append(o)}
+function metric(label,title,note,kind){const d=document.createElement('div');d.className='metric';const a=document.createElement('span');a.textContent=label;const b=document.createElement('strong');b.className=kind;b.textContent=title;const c=document.createElement('span');c.className='muted';c.textContent=note;d.append(a,b,c);return d}
+function result(label,items,aligned,note){return metric(label,!aligned?'PENDING':items.length?items.length+' exception'+(items.length===1?'':'s'):'No difference',!aligned?'Watermark behind; no clean decision.':items.length?items.map(x=>x.key+': '+x.issue).join('; '):note,!aligned?'warn':items.length?'bad':'good')}
+function value(x){return x===undefined?'Absent':'$'+(x.amount_minor/100).toFixed(2)+' / v'+x.version}
+let seq=0;
+async function run(){const token=++seq,id=$('scenario').value;$('run').disabled=true;$('next').disabled=true;$('progress').textContent='Computing committed-state digests…';$('scenario-desc').textContent=SCENARIOS.find(x=>x[0]===id)[2];$('rows').replaceChildren();$('results').replaceChildren();$('explanation').textContent='';
+ try{const r=await evaluate(id);if(token!==seq)return;
+ $('results').append(metric('Sync ACK only',r.aligned?'Success ACK':'In flight','Delivery status is not independent verification.','warn'),result('B: touched-key read-back',r.touched,r.aligned,'No mismatch in touched keys.'),result('B: periodic full sweep',r.sweep,r.aligned,'No mismatch in full inventory.'),result('C: equivalent observation (toy)',r.sweep,r.aligned,'Same scope, separate observer.'));
+ for(const row of r.rows){const tr=document.createElement('tr');if(row.issue)tr.className='diff';for(const v of [row.key,row.touched?'Yes':'No',value(row.s),value(row.t),row.hs.slice(0,12),row.ht.slice(0,12),!r.aligned?'Deferred':row.issue??'Match']){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('rows').append(tr)}
+ $('explanation').textContent=!r.aligned?'Freshness guard: wait for an aligned committed-state boundary. Pending is neither clean nor a confirmed permanent defect.':r.domain.length?'Business validation flags '+r.domain.join(', ')+' (negative settlement), even though both hashes match.':r.sweep.length>r.touched.length?'An out-of-batch mismatch is found by periodic full coverage. Integrated sweep and independent edge assurance give equivalent results in this fixture.':'The integrated checker can catch this fault if it recomputes committed target data. Select B or C based on proven engine access, risk and cost.';
+ $('progress').textContent='Comparison complete';
+ }catch(e){if(token===seq){$('progress').textContent=e.message;$('explanation').textContent='No result produced. Use a modern browser with Web Crypto enabled.'}}
+ finally{if(token===seq){$('run').disabled=false;$('next').disabled=false}}
+}
+$('run').addEventListener('click',run);$('scenario').addEventListener('change',run);$('next').addEventListener('click',()=>{$('scenario').selectedIndex=($('scenario').selectedIndex+1)%SCENARIOS.length;run()});run();
+$('port').addEventListener('input',()=>{const p=+$('port').value;if(Number.isInteger(p)&&p>=1&&p<=65535)$('live').href='http://127.0.0.1:'+p+'/#laboratory';else $('live').href='http://127.0.0.1:8092/#laboratory'});
+const gates=['Current engine limitations and replacement scope approved','Data authority and mappings verified; privacy/security gates passed','Shadow replication and replay/deletes validated','Matched full and incremental comparison; representative load and recovery tested','Cutover window, rollback thresholds and accountable approval agreed'];
+for(const label of gates){const l=document.createElement('label');l.className='check';const x=document.createElement('input');x.type='checkbox';x.addEventListener('change',redrawD);const t=document.createElement('span');t.textContent=label;l.append(x,t);$('gates').append(l)}
+function redrawD(){const n=$('gates').querySelectorAll('input:checked').length;$('bar').style.width=100*n/gates.length+'%';$('gate-status').textContent=n+'/'+gates.length+' modeled gates satisfied — '+(n===gates.length?'Eligible for human review (not authorized to cut over).':'HOLD; unresolved gates.')}
+$('reset-gates').addEventListener('click',()=>{$('gates').querySelectorAll('input').forEach(x=>x.checked=false);redrawD()});redrawD();
+}
+</script>
+</body>
+</html>
